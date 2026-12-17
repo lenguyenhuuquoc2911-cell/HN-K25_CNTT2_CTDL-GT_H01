@@ -3,40 +3,40 @@
 - **Mã đề:** 09
 - **Họ tên:**
 - **Lớp:**
-- **Link repository:**
-- **Hệ điều hành (Windows/macOS):**
+- **Link repository:** https://github.com/lenguyenhuuquoc2911-cell/HN-K25_CNTT2_CTDL-GT_H01
+- **Hệ điều hành (Windows/macOS):** Windows
 - **Phiên bản Python (gõ `python --version`):**
 
 ## 4.1. Phân tích độ phức tạp
 
 | Hàm | Độ phức tạp thời gian (xấu nhất) | Lý do (một câu) |
 |---|---|---|
-| tim_khach_tiem | | |
-| loc_trung | | |
-| goi_het | | |
+| tim_khach_tiem | O(n) | Vòng lặp `for` duyệt qua tối đa `n` phần tử của `ds_khach_tiem` khi mã không có hoặc nằm ở cuối, mỗi lần so sánh mất O(1). |
+| loc_trung | O(n^2) | Vòng lặp `for` chạy `n` lần và ở mỗi lượt phép kiểm tra `not in ket_qua` trên `list` lại quét tuyến tính tối đa gần `n` phần tử khi mọi mã đều khác nhau. |
+| goi_het | O(n^2) | Vòng lặp `while` chạy `n` lần và mỗi lần gọi `ds_cho.pop(0)` trên `list` phải dịch trái toàn bộ các phần tử còn lại trong danh sách. |
 
 ## 4.2. Hàng khách tiêm chờ tiêm
 
-> Chấm trực tiếp trên file vaxpoint/hang_doi.py. Đánh dấu `[x]` vào các mục đã làm để tự kiểm tra.
+> Chấm trực tiếp trên file vaxpoint/hang_doi.py. Đánh dấu [x] khi đã xong.
 
-- [ ] enqueue
-- [ ] dequeue (gồm trường hợp hàng rỗng và lấy phần tử cuối cùng)
-- [ ] size
+- [x] enqueue
+- [x] dequeue (gồm trường hợp hàng rỗng và lấy phần tử cuối)
+- [x] size
 
 ## 4.3. Lịch tiêm có nút Hoàn tác
 
 > Chấm trực tiếp trên file vaxpoint/lich_tiem.py.
 
-- [ ] huy_tiem
-- [ ] hoan_tac
+- [x] huy_tiem
+- [x] hoan_tac
 
 ## 4.4. Nút Làm lại
 
 > Chấm trực tiếp trên file vaxpoint/lich_tiem.py.
 
-- [ ] hoan_tac đẩy thao tác vào _lam_lai
-- [ ] lam_lai
-- [ ] dat_tiem, huy_tiem xoá hết các thao tác chờ làm lại
+- [x] hoan_tac đẩy thao tác vào _lam_lai
+- [x] lam_lai
+- [x] dat_tiem, huy_tiem xoá hết các thao tác chờ làm lại
 
 ## 4.5. Đệ quy
 
@@ -45,17 +45,4 @@
 ### b) Mã làm hàm la_doi_xung lỗi
 
 ```text
-(Ghi mã đã thử vào đây – xoá dòng này)
-
-```
-
-### b) Tên lỗi Python báo
-
-```text
-(Dán dòng lỗi cuối cùng vào đây – xoá dòng này)
-
-```
-
-### b) Nguyên nhân
-
-(Viết 1-2 câu – xoá dòng này)
+"VXXV"
