@@ -1,8 +1,8 @@
 # BÀI LÀM PHA 1 – HACKATHON 01
 
 - **Mã đề:** 09
-- **Họ tên:**
-- **Lớp:**
+- **Họ tên:** Lê Nguyễn Hữu Quốc
+- **Lớp:** CNTT2
 - **Link repository:** https://github.com/lenguyenhuuquoc2911-cell/HN-K25_CNTT2_CTDL-GT_H01
 - **Hệ điều hành (Windows/macOS):** Windows
 - **Phiên bản Python (gõ `python --version`):**
