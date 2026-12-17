@@ -39,23 +39,55 @@ class LichTiem:
         self.ds_tiem.append(ma_tiem)
         self._lich_su.push(("dat", ma_tiem))
         # HOAN_THIEN (Mục 4.4)
+        while not self._lam_lai.is_empty():
+            self._lam_lai.pop()
 
     def huy_tiem(self, ma_tiem):
         """Huỷ lần xuất hiện đầu tiên của ma_tiem, ghi ("huy", ma_tiem, vi_tri), trả True.
         Không có thì trả False, không ghi gì.
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
         # HOAN_THIEN
-        pass
+        if ma_tiem not in self.ds_tiem:
+            return False
+        vi_tri = self.ds_tiem.index(ma_tiem)
+        self.ds_tiem.pop(vi_tri)
+        self._lich_su.push(("huy", ma_tiem, vi_tri))
+        while not self._lam_lai.is_empty():
+            self._lam_lai.pop()
+        return True
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã tiêm chủng.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
         # HOAN_THIEN
-        pass
+        if self._lich_su.is_empty():
+            return None
+        thao_tac = self._lich_su.pop()
+        loai = thao_tac[0]
+        ma_tiem = thao_tac[1]
+        if loai == "dat":
+            self.ds_tiem.pop()
+        elif loai == "huy":
+            vi_tri = thao_tac[2]
+            self.ds_tiem.insert(vi_tri, ma_tiem)
+        self._lam_lai.push(thao_tac)
+        return ma_tiem
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tiem (không gọi dat_tiem, huy_tiem),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã tiêm chủng. _lam_lai rỗng thì trả None."""
         # HOAN_THIEN
-        pass
+        if self._lam_lai.is_empty():
+            return None
+        thao_tac = self._lam_lai.pop()
+        loai = thao_tac[0]
+        ma_tiem = thao_tac[1]
+        if loai == "dat":
+            self.ds_tiem.append(ma_tiem)
+        elif loai == "huy":
+            vi_tri = thao_tac[2]
+            self.ds_tiem.pop(vi_tri)
+        self._lich_su.push(thao_tac)
+        return ma_tiem
+        
